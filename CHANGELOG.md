@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.7] - 2026-12-27
+
+### Added
+- Dependency licenses workflow (npm equivalent of llama-trunk's go-licenses check): fails CI on disallowed licenses in production dependencies, with SPDX AND/OR expression support.
+- Dependency licenses badge in README.
+
 ## [1.0.6] - 2026-12-27
 
 ### Security

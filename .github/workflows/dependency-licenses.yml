@@ -1,0 +1,48 @@
+name: Dependency Licenses
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  licenses:
+    name: dependency licenses check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Check dependency licenses
+        run: |
+          npx --yes license-checker-rseidelsohn@5 --production --excludePrivatePackages --json > licenses.json
+          node -e '
+            const allowed = new Set(["MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","MPL-2.0","0BSD","Unlicense","Zlib","CC0-1.0","CC-B-3.0","BlueOak-1.0.0","OFL-1.1","Python-2.0","CC-BY-4.0"]);
+            const deps = require("./licenses.json");
+            // SPDX expression: every AND group needs at least one allowed token (OR alternatives)
+            const ok = (expr) => expr.split(/\s+AND\s+/i).every(group =>
+              group.split(/\s+OR\s+/i).some(token => allowed.has(token.replace(/[()]/g, "").trim()))
+            );
+            const bad = [];
+            for (const [pkg, info] of Object.entries(deps)) {
+              const expr = info.licenses || "UNKNOWN";
+              if (!ok(expr)) bad.push(`${pkg}: ${expr}`);
+            }
+            if (bad.length) {
+              console.error("Disallowed licenses found:\n" + bad.join("\n"));
+              process.exit(1);
+            }
+            console.log(`All ${Object.keys(deps).length} production dependencies use allowed licenses.`);
+          '
