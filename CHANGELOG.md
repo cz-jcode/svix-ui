@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.5] - 2026-12-27
+
+### Dependency upgrades (Dependabot)
+- `lucide-react` 1.8.0 → 1.96.0
+- `tailwind-merge` 3.5.0 → 3.7.3
+- `tailwindcss` 4.2.2 → 4.3.5
+- `globals` 17.5.0 → 17.15.1
+- `@types/node` 25.6.0 → 26.6.12
+- Docker build stage: `node:20-alpine` → `node:26-alpine` (CI Node version aligned to 26)
+- GitHub Actions: `actions/checkout` 6 → 7, `actions/setup-node` 6 → 7
+
 ## [1.0.4] - 2026-12-27
 
 ### Security
