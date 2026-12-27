@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.4] - 2026-12-27
+
+### Security
+- Added hardened nginx configuration: security headers (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), nginx version banner hidden, hidden files blocked.
+- `env-config.js` (runtime config, may contain the API token) is now served with `Cache-Control: no-store`.
+- Entry script now sanitizes environment variable values before writing them into `env-config.js` (prevents script injection via crafted values).
+- Added container `HEALTHCHECK`.
+
+### Added
+- CI workflow: ESLint, production build, and Docker build smoke test on every push/PR.
+- CodeQL analysis for JavaScript/TypeScript (push, PR, and weekly schedule).
+- Dependabot updates for npm dependencies, GitHub Actions, and Docker base images.
+
 ## [1.0.3] - 2026-05-05
 
 ### Security
