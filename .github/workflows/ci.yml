@@ -32,6 +32,9 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -52,3 +55,27 @@ jobs:
 
       - name: Docker build smoke test
         run: docker build -t svix-ui:ci .
+
+      - name: Container image scan (Trivy)
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --severity CRITICAL --ignore-unfixed --exit-code 1 \
+            svix-ui:ci
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: npm audit (informational)
+        run: npm audit --omit=dev || true

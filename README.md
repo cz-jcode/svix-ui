@@ -1,6 +1,6 @@
 # Svix Admin UI
 
-[![CI](https://github.com/cz-jcode/svix-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/cz-jcode/svix-ui/actions/workflows/ci.yml) [![CodeQL](https://github.com/cz-jcode/svix-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/cz-jcode/svix-ui/actions/workflows/codeql.yml)
+[![CI](https://github.com/cz-jcode/svix-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/cz-jcode/svix-ui/actions/workflows/ci.yml) [![CodeQL](https://github.com/cz-jcode/svix-ui/actions/workflows/codeql.yml/badge.svg)](https://github.com/cz-jcode/svix-ui/actions/workflows/codeql.yml) [![Dependabot](https://img.shields.io/badge/dependabot-active-blue?logo=github)](https://github.com/cz-jcode/svix-ui/network/updates)
 
 Modern web interface for managing Svix (Webhooks as a Service), designed for quick and clear control of your applications, endpoints, and sent messages.
 
