@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.6] - 2026-12-27
+
+### Security
+- `react-router-dom` 7.14.0 → 7.18.8 (resolves open react-router advisories affecting shipped runtime code).
+- Overrides raised: `hono` `>=4.13.26` (resolved 5.0.6), `postcss` `>=8.5.23` (resolved 8.5.35). Dependabot alerts reduced from 119 to 68; the remainder are build-time-only tooling with no compatible upgrade path.
+
+### Added
+- CI: TypeScript typecheck (`tsc --noEmit`), Trivy container image scan (blocking on fixable CRITICAL), informational npm audit.
+- Codacy grade badge in README.
+
 ## [1.0.5] - 2026-12-27
 
 ### Dependency upgrades (Dependabot)
